@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>varco · offline</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <!-- Mostrata dal service worker (sw.js) quando manca la rete e la pagina chiesta non è salvata sul dispositivo -->
+  <style>
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 24px; box-sizing: border-box;
+      background: #fff; color: #1d1d1f; text-align: center;
+      font: 400 19px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 30rem; }
+    img { display: block; width: 88px; height: 88px; margin: 0 auto 28px; }
+    h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.12; letter-spacing: -0.025em; }
+    p { margin: 0; color: #3a3a3d; }
+    button {
+      margin-top: 30px; min-height: 50px; padding: 0 28px; border: 0; border-radius: 999px;
+      background: #0b4fb3; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #0a45a0; }
+    button:focus-visible { outline: 3px solid #0b4fb3; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icon.svg" alt="">
+    <h1 id="t">Sei offline</h1>
+    <p id="p">Questa pagina non è ancora salvata sul dispositivo. Per la mappa e i percorsi varco ha bisogno di internet: riprova quando torni online.</p>
+    <button id="b" type="button">Riprova</button>
+  </main>
+  <script>
+    // la lingua dell'app: ?lang= nell'indirizzo, poi la scelta salvata (come in components/LangProvider.tsx)
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { if (lang !== 'en' && lang !== 'it') lang = localStorage.getItem('varco.lang'); } catch (e) {}
+      if (lang === 'en') {
+        document.documentElement.lang = 'en';
+        document.title = 'varco · offline';
+        document.getElementById('t').textContent = 'You are offline';
+        document.getElementById('p').textContent =
+          'This page is not saved on this device yet. varco needs the internet for the map and the routes: try again when you are back online.';
+        document.getElementById('b').textContent = 'Try again';
+      }
+      document.getElementById('b').addEventListener('click', function () { location.reload(); });
+      addEventListener('online', function () { location.reload(); });
+    })();
+  </script>
+</body>
+</html>

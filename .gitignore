@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.local
+
+# Pipeline data (downloaded images, local database)
+data/
+
+# OrangePI runner: process lock and logs
+backend/OrangePI/*/.lock
+backend/OrangePI/*/*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node / Next.js
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo

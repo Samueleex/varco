@@ -1,0 +1,49 @@
+{
+  "team": 1,
+  "cities": [
+    {
+      "name": "Rovigo",
+      "slug": "rovigo",
+      "osm_relation": 44024,
+      "istat": "029041",
+      "wikidata": "Q6572",
+      "bbox": [
+        11.6742,
+        45.0109,
+        11.9211,
+        45.1316
+      ],
+      "center": [
+        11.7977,
+        45.0712
+      ],
+      "centro": [
+        11.788808,
+        45.069817
+      ],
+      "boundary": "confini/rovigo.geojson"
+    },
+    {
+      "name": "Venezia",
+      "slug": "venezia",
+      "osm_relation": 44741,
+      "istat": "027042",
+      "wikidata": "Q641",
+      "bbox": [
+        12.1648,
+        45.2292,
+        12.5986,
+        45.58
+      ],
+      "center": [
+        12.3817,
+        45.4046
+      ],
+      "centro": [
+        12.33459,
+        45.437191
+      ],
+      "boundary": "confini/venezia.geojson"
+    }
+  ]
+}

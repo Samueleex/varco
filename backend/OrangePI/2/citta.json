@@ -1,0 +1,49 @@
+{
+  "team": 2,
+  "cities": [
+    {
+      "name": "Belluno",
+      "slug": "belluno",
+      "osm_relation": 46834,
+      "istat": "025006",
+      "wikidata": "Q6558",
+      "bbox": [
+        12.1164,
+        46.0343,
+        12.3087,
+        46.2356
+      ],
+      "center": [
+        12.2125,
+        46.1349
+      ],
+      "centro": [
+        12.218171,
+        46.137518
+      ],
+      "boundary": "confini/belluno.geojson"
+    },
+    {
+      "name": "Verona",
+      "slug": "verona",
+      "osm_relation": 44830,
+      "istat": "023091",
+      "wikidata": "Q2028",
+      "bbox": [
+        10.8749,
+        45.3474,
+        11.1259,
+        45.5438
+      ],
+      "center": [
+        11.0004,
+        45.4456
+      ],
+      "centro": [
+        10.992412,
+        45.438496
+      ],
+      "boundary": "confini/verona.geojson"
+    }
+  ]
+}

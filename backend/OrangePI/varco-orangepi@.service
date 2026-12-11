@@ -1,0 +1,38 @@
+# systemd service: runs one OrangePI folder 24/7 (restarts on its own after a
+# reboot or an error). %i = folder number (1, 2 or 3).
+#
+# Installation on the Orange Pi (once):
+#   sudo cp OrangePI/varco-orangepi@.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/varco-orangepi@.service   # check User and WorkingDirectory
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now varco-orangepi@1 varco-orangepi@2 varco-orangepi@3
+#
+# Status and logs:
+#   systemctl status 'varco-orangepi@*'
+#   journalctl -u varco-orangepi@1 -f
+
+[Unit]
+Description=Varco: Mapillary + AI pipeline for folder OrangePI/%i
+# Many Orange Pis have no battery-backed clock: start once the time is synced, otherwise
+# the count of "today's" requests (Google quota day) would be wrong.
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
+
+[Service]
+Type=simple
+User=orangepi
+WorkingDirectory=/home/orangepi/varco/backend
+ExecStart=/usr/bin/python3 OrangePI/%i/run.py loop
+Environment=PYTHONUNBUFFERED=1
+# SQLite database on the SD card, images on the USB stick (see OrangePI/README.md). Remove the line
+# to keep everything in WorkingDirectory.
+Environment=VARCO_DB_BASE=/home/orangepi/varco-db
+Nice=10
+# Exits with 0 when the work is done (no restart). After an unexpected error it restarts in 15 minutes.
+Restart=on-failure
+RestartSec=15min
+# 78 = Google key rejected or without quota for the model: restarting does not help.
+RestartPreventExitStatus=78
+
+[Install]
+WantedBy=multi-user.target

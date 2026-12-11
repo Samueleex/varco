@@ -1,0 +1,27 @@
+{
+  "team": 3,
+  "cities": [
+    {
+      "name": "Vicenza",
+      "slug": "vicenza",
+      "osm_relation": 45159,
+      "istat": "024116",
+      "wikidata": "Q6537",
+      "bbox": [
+        11.4836,
+        45.4814,
+        11.617,
+        45.6111
+      ],
+      "center": [
+        11.5503,
+        45.5463
+      ],
+      "centro": [
+        11.547883,
+        45.548831
+      ],
+      "boundary": "confini/vicenza.geojson"
+    }
+  ]
+}

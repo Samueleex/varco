@@ -1,0 +1,27 @@
+{
+  "team": 4,
+  "cities": [
+    {
+      "name": "Padova",
+      "slug": "padova",
+      "osm_relation": 44836,
+      "istat": "028060",
+      "wikidata": "Q617",
+      "bbox": [
+        11.8034,
+        45.3376,
+        11.9784,
+        45.4594
+      ],
+      "center": [
+        11.8909,
+        45.3985
+      ],
+      "centro": [
+        11.873446,
+        45.407717
+      ],
+      "boundary": "confini/padova.geojson"
+    }
+  ]
+}
