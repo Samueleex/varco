@@ -1,4 +1,4 @@
-# WFEO Hackathon Project
+# VARCO | WFEO Hackathon Project
 
 The app we want to build aims to improve navigation for people with disabilities or reduced mobility. It uses images collected through Mapillary and 2 AIs to detect potential blockages and obstacles, such as damaged sidewalks, missing ramps or difficult crossings. The detected information is linked to the street network through geographic data, making it possible to build an accessibility map and find safer routes that suit users' needs.
 
